@@ -1,0 +1,43 @@
+{
+  "name": "teahouse",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite web",
+    "build": "vite build web"
+  },
+  "devDependencies": {
+    "@aooth/arbac-moost": "^0.2.77",
+    "@aooth/auth": "^0.2.77",
+    "@aooth/user": "^0.2.77",
+    "@atscript/core": "^0.2.54",
+    "@atscript/db": "^0.1.245",
+    "@atscript/db-client": "^0.1.245",
+    "@atscript/db-sqlite": "^0.1.245",
+    "@atscript/java": "^0.1.0",
+    "@atscript/moost-wf": "^0.1.243",
+    "@atscript/typescript": "^0.2.54",
+    "@atscript/ui": "^0.1.243",
+    "@atscript/ui-fns": "^0.1.243",
+    "@atscript/ui-styles": "^0.1.243",
+    "@atscript/vue-aooth": "^0.1.243",
+    "@atscript/vue-form": "^0.1.243",
+    "@atscript/vue-table": "^0.1.243",
+    "@atscript/vue-wf": "^0.1.243",
+    "@iconify-json/ph": "^1.2.2",
+    "@tanstack/vue-virtual": "^3.13.0",
+    "@uniqu/core": "0.6.1",
+    "@unocss/preset-icons": "^66.7.0",
+    "@unocss/reset": "^66.7.0",
+    "@vitejs/plugin-vue": "^6.0.5",
+    "@vueuse/core": "^14.0.0",
+    "better-sqlite3": "^12.11.1",
+    "qrcode": "^1.5.4",
+    "reka-ui": "^2.9.8",
+    "unocss": "^66.7.0",
+    "vite": "^8.0.0",
+    "vue": "^3.5.30",
+    "vue-router": "^5.0.0",
+    "vunor": "^0.6.0"
+  }
+}
