@@ -18,13 +18,12 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Random;
-import org.springframework.boot.ApplicationArguments;
-import org.springframework.boot.ApplicationRunner;
+import org.springframework.beans.factory.SmartInitializingSingleton;
 import org.springframework.stereotype.Component;
 
-/** Fills an empty database, so that there is something to look at. */
+/** Fills an empty database, so that there is something to look at: before the server answers its first request. */
 @Component
-class DemoData implements ApplicationRunner {
+class DemoData implements SmartInitializingSingleton {
   static final String PASSWORD = "teahouse demo";
 
   private static final Object[][] PRODUCTS = {
@@ -63,7 +62,7 @@ class DemoData implements ApplicationRunner {
   }
 
   @Override
-  public void run(ApplicationArguments args) {
+  public void afterSingletonsInstantiated() {
     if (users.findByHandle("ann").isPresent()) {
       return;
     }
