@@ -7,14 +7,14 @@
     "build": "vite build web"
   },
   "devDependencies": {
-    "@aooth/arbac-moost": "^0.2.77",
-    "@aooth/auth": "^0.2.77",
-    "@aooth/user": "^0.2.77",
+    "@aooth/arbac-moost": "^0.2.78",
+    "@aooth/auth": "^0.2.78",
+    "@aooth/user": "^0.2.78",
     "@atscript/core": "^0.2.54",
     "@atscript/db": "^0.1.246",
     "@atscript/db-client": "^0.1.246",
     "@atscript/db-sqlite": "^0.1.246",
-    "@atscript/java": "0.1.1",
+    "@atscript/java": "0.1.2",
     "@atscript/moost-wf": "^0.1.243",
     "@atscript/typescript": "^0.2.54",
     "@atscript/ui": "^0.1.243",
