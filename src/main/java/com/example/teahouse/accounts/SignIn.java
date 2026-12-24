@@ -10,6 +10,7 @@ import dev.atscript.auth.spring.Factors;
 import dev.atscript.auth.spring.RecoveryWay;
 import dev.atscript.auth.spring.SignInMessage;
 import dev.atscript.auth.spring.SignInState;
+import dev.atscript.auth.spring.TrustDevices;
 import dev.atscript.db.Database;
 import java.util.List;
 import java.util.Map;
@@ -41,10 +42,16 @@ class SignIn extends AtSignIn<AppUser> {
     outbox.add(message.recipient(), text, message.code() == null ? "" : "Code: " + message.code(), message.link());
   }
 
-  /** For a real app: {@code Factors.offered("totp", "email")}, or {@code required}. */
+  /** Admins need a code from an email, too. {@code "totp"} would be one of an authenticator app. */
   @Override
   protected Factors factors(SignInState state) {
-    return Factors.none();
+    return isAdmin(state.userId()) ? Factors.required("email") : Factors.none();
+  }
+
+  /** "Trust this browser": no code there for a day. */
+  @Override
+  protected TrustDevices trust(SignInState state) {
+    return TrustDevices.ASK;
   }
 
   /** Links below the form. */
@@ -60,7 +67,7 @@ class SignIn extends AtSignIn<AppUser> {
 
   @Override
   protected boolean mayInvite(SignInState state, Session by) {
-    return users.find(by.userId()).effectiveRoles().contains("admin");
+    return isAdmin(by.userId());
   }
 
   @Override
@@ -72,5 +79,9 @@ class SignIn extends AtSignIn<AppUser> {
   @Override
   protected Map<String, Object> newUser(SignInState state) {
     return Map.of("region", "south");
+  }
+
+  private boolean isAdmin(String userId) {
+    return users.find(userId).effectiveRoles().contains("admin");
   }
 }

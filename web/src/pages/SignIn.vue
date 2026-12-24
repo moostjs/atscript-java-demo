@@ -10,7 +10,7 @@ const router = useRouter()
 
 // DemoData.java makes them, Roles.java says what each may do
 const people = [
-  { name: 'ann', does: 'Admin', sees: 'everything, approves large orders, invites others' },
+  { name: 'ann', does: 'Admin', sees: 'everything, approves large orders, invites others. Needs a code from the outbox' },
   { name: 'sam', does: 'Sales, north', sees: 'customers and orders of one region, and enters orders' },
   { name: 'wim', does: 'Warehouse', sees: 'no prices, restocks and ships' },
 ]
@@ -58,7 +58,7 @@ async function done() {
         </button>
         <p class="hint">
           The password is <code class="font-mono font-600 text-current">teahouse demo</code> for all three. Emails are
-          not sent: they are in the <RouterLink to="/outbox" class="underline">outbox</RouterLink>.
+          not sent: they are in the <a href="/outbox" target="_blank" class="underline">outbox</a>.
         </p>
       </div>
     </div>

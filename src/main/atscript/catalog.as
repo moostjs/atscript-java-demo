@@ -37,7 +37,7 @@ export interface Product {
 
     @meta.label 'Code'
     @ui.table.width '110px'
-    @expect.pattern '^[A-Z]{2}-[0-9]{3}$', '', 'Two capitals, a dash and three digits, as in GR-001'
+    @expect.pattern '^[A-Z]{2}-[0-9]{3}$', '', 'Write it like GR-001'
     @db.index.unique 'product_code'
     @db.index.fulltext 'product_search'
     @ui.form.grid.colSpan 'half'

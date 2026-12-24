@@ -5,6 +5,7 @@ import com.example.teahouse.models.Category;
 import com.example.teahouse.models.Customer;
 import com.example.teahouse.models.Order;
 import com.example.teahouse.models.Product;
+import dev.atscript.auth.SecondFactor;
 import dev.atscript.auth.User;
 import dev.atscript.auth.Users;
 import dev.atscript.db.Database;
@@ -127,5 +128,9 @@ class DemoData implements ApplicationRunner {
     fields.put("region", region);
     User<AppUser> user = users.create(name, PASSWORD, fields);
     users.activate(user.id());
+    if (role.equals("admin")) {
+      // (SignIn.java wants a code of admins: it comes to this address, which is the outbox here)
+      users.addFactor(user.id(), new SecondFactor(SecondFactor.EMAIL, true, name + "@teahouse.example"));
+    }
   }
 }

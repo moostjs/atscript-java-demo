@@ -22,9 +22,11 @@ Open <http://localhost:8080> and sign in as one of three people. The password is
 
 | | Role | Sees |
 | --- | --- | --- |
-| `ann` | admin | everything, approves large orders, invites others |
+| `ann` | admin | everything, approves large orders, invites others; signs in with a code from an email as well |
 | `sam` | sales | customers and orders of the north, and not what a product costs us |
 | `wim` | warehouse | no prices at all; restocks and ships |
+
+No email is sent: they are all in the **Outbox**, which also opens without signing in. That is where the code for `ann` is.
 
 The first start takes a minute or two: the build fetches its tools into the project folder. To begin again with fresh data, stop the server and delete `teahouse.db`.
 
