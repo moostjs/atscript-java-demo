@@ -59,13 +59,12 @@ class Orders {
           Map.of(
               "productId", id,
               "quantity", one.quantity(),
-              // (decimals are text in rows, as in JSON: no digit is lost)
-              "price", one.product().price().toPlainString(),
-              "amount", one.amount().toPlainString()));
+              "price", one.product().price(),
+              "amount", one.amount()));
     }
     Map<String, Object> order = new HashMap<>();
     order.put("customerId", customerId);
-    order.put("total", total(wanted).toPlainString());
+    order.put("total", total(wanted));
     order.put("enteredBy", enteredBy);
     order.put("approvedBy", approvedBy);
     // the lines are stored with the order they are in

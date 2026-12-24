@@ -85,8 +85,8 @@ class DemoData implements ApplicationRunner {
               "code", one[1] + "-%03d".formatted(i + 1),
               "categoryId", category,
               "origin", one[3],
-              "price", price.toPlainString(),
-              "cost", price.multiply(new BigDecimal("0.55")).setScale(2, RoundingMode.HALF_UP).toPlainString(),
+              "price", price,
+              "cost", price.multiply(new BigDecimal("0.55")).setScale(2, RoundingMode.HALF_UP),
               "stock", 20 + random.nextInt(180)));
     }
     for (String[] one : CUSTOMERS) {
@@ -108,7 +108,7 @@ class DemoData implements ApplicationRunner {
         Product product = all.get(random.nextInt(all.size()));
         long quantity = 1 + random.nextInt(12);
         BigDecimal amount = product.price().multiply(BigDecimal.valueOf(quantity));
-        lines.add(Map.of("productId", product.id(), "quantity", quantity, "price", product.price().toPlainString(), "amount", amount.toPlainString()));
+        lines.add(Map.of("productId", product.id(), "quantity", quantity, "price", product.price(), "amount", amount));
         total = total.add(amount);
       }
       Customer customer = everyone.get(random.nextInt(everyone.size()));
@@ -116,7 +116,7 @@ class DemoData implements ApplicationRunner {
           Map.of(
               "customerId", customer.id(),
               "status", i < 48 ? (i % 9 == 0 ? "cancelled" : "shipped") : "open",
-              "total", total.toPlainString(),
+              "total", total,
               "enteredBy", customer.region() == Customer.Region.NORTH ? "sam" : "ann",
               "createdAt", now - Duration.ofHours(36L * (60 - i)).toMillis(),
               "lines", lines));

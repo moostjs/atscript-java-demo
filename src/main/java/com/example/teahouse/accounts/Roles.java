@@ -50,10 +50,6 @@ class Roles {
   }
 
   private static Scope ownRegion(AppUser user) {
-    return Scope.where(Map.of("region", region(user)));
-  }
-
-  private static String region(AppUser user) {
-    return user.region() == null ? "none" : user.region().value();
+    return Scope.where(Map.of("region", user.region() == null ? "none" : user.region()));
   }
 }
