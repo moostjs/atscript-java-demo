@@ -5,6 +5,10 @@ on:
 
 permissions: { contents: read }
 
+concurrency:
+  group: ${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build:
     strategy:
@@ -15,9 +19,9 @@ jobs:
     runs-on: ${{ matrix.os }}
     defaults: { run: { shell: bash } }
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       # (no Node: the build fetches it)
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v6
         with: { distribution: temurin, java-version: 17, cache: "${{ matrix.tool }}" }
       - if: matrix.tool == 'gradle'
         run: ./gradlew build
