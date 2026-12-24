@@ -14,7 +14,7 @@ fetch('/api/outbox')
     <div class="page-narrow">
       <div>
         <h1 class="page-title">Outbox</h1>
-        <MadeOf :files="['web/Outbox.java']" />
+        <MadeOf page="outbox" />
       </div>
       <p class="hint">
         This demo sends no emails: they are shown here, to everyone. Forget a password, invite someone or enter an order

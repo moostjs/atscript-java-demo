@@ -22,7 +22,7 @@ export interface Customer {
     @ui.form.grid.colSpan 'half'
     email: string.email
 
-    // sales people work for one region, and see the customers and orders of that one: Roles.java
+    // sales people work for one region, and see the customers and orders of that one: see the roles of the server
     @meta.label 'Region'
     @ui.literalLabel 'north', 'North'
     @ui.literalLabel 'south', 'South'

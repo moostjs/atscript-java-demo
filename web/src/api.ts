@@ -4,7 +4,7 @@ import { ref } from 'vue'
 
 import { router } from './router'
 
-/** Who is signed in: MeController.java */
+/** Who is signed in, as /api/me says */
 export interface Me {
   id: string
   name: string

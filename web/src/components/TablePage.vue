@@ -3,6 +3,7 @@ import { AsTable, AsTableRoot, createDefaultCellTypes, useTableUrlQuery, type Ac
 import { useRoute, useRouter } from 'vue-router'
 
 import { toast } from '../toasts'
+import type { PageName } from '../source'
 import MadeOf from './MadeOf.vue'
 import Pager from './Pager.vue'
 import StatusCell from './StatusCell.vue'
@@ -12,7 +13,7 @@ import TableToolbar from './TableToolbar.vue'
  * A whole page for any table. It knows only the address: columns, labels, filters and buttons come from the
  * server, and are those this user has.
  */
-const props = defineProps<{ title: string; url: string; files: string[]; filters?: string[]; newest?: string; remove?: boolean }>()
+const props = defineProps<{ title: string; url: string; madeOf: PageName; filters?: string[]; newest?: string; remove?: boolean }>()
 
 const types = createDefaultCellTypes()
 const components = { status: StatusCell }
@@ -48,12 +49,11 @@ function onAction(action: { label?: string; name: string }, _ids: unknown[], res
     :preset="preset"
     :limit="25"
     refresh-on-action
-    class="flex-1 flex flex-col min-h-0 min-w-0"
     @action="onAction"
   >
     <template #default="{ tableDef }">
       <TableToolbar :title="title" :searchable="tableDef?.searchable">
-        <template #files><MadeOf :files="files" /></template>
+        <template #files><MadeOf :page="madeOf" /></template>
         <template #actions><slot name="actions" :crud="tableDef?.crud" /></template>
       </TableToolbar>
       <div class="flex flex-col flex-1 mx-$l mb-$m min-h-0 min-w-0 border-1 rounded-r2 layer-0 overflow-hidden">

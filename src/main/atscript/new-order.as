@@ -1,4 +1,4 @@
-// The forms of the workflow "New order": NewOrder.java asks for them one after the other.
+// The forms of the workflow "New order": the server asks for them one after the other.
 import { Product } from './catalog'
 import { Customer } from './customers'
 

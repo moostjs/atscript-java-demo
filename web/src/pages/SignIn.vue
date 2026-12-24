@@ -8,7 +8,7 @@ import WorkflowForm from '../components/WorkflowForm.vue'
 const route = useRoute()
 const router = useRouter()
 
-// DemoData.java makes them, Roles.java says what each may do
+// the server makes them when its database is empty, and its roles say what each may do
 const people = [
   { name: 'ann', does: 'Admin', sees: 'everything, approves large orders, invites others. Needs a code from the outbox' },
   { name: 'sam', does: 'Sales, north', sees: 'customers and orders of one region, and enters orders' },

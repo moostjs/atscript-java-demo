@@ -18,7 +18,7 @@ const step = computed(() => context.value?.step ?? 1)
     <div class="page-narrow">
       <div>
         <h1 class="page-title">{{ approving ? 'Approve an order' : 'New order' }}</h1>
-        <MadeOf :files="['orders/NewOrder.java', 'new-order.as']" />
+        <MadeOf page="newOrder" />
       </div>
       <ol v-if="!approving" class="flex gap-$m list-none p-0 m-0 text-callout">
         <li

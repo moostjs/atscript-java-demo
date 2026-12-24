@@ -7,5 +7,5 @@ const id = String(useRoute().params.id)
 </script>
 
 <template>
-  <RecordPage :id="id" :title="id === 'new' ? 'New category' : `Category ${id}`" url="/api/categories" back="/categories" :files="['catalog/CategoryController.java', 'catalog.as']" />
+  <RecordPage :id="id" :title="id === 'new' ? 'New category' : `Category ${id}`" url="/api/categories" back="/categories" made-of="categories" />
 </template>

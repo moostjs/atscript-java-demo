@@ -7,10 +7,11 @@ import { useRouter } from 'vue-router'
 
 import { clientOf } from '../api'
 import { toast } from '../toasts'
+import type { PageName } from '../source'
 import MadeOf from './MadeOf.vue'
 
 /** A page with the form of any table, for a new row ("new") or a stored one. */
-const props = defineProps<{ title: string; url: string; back: string; id: string; files: string[] }>()
+const props = defineProps<{ title: string; url: string; back: string; id: string; madeOf: PageName }>()
 
 const router = useRouter()
 const client = clientOf(props.url)
@@ -66,7 +67,7 @@ async function save(row: unknown) {
       <RouterLink :to="back" class="hint no-underline"><span class="i-ph:arrow-left inline-block align-middle mr-$xs" />Back</RouterLink>
       <div>
         <h1 class="page-title">{{ title }}</h1>
-        <MadeOf :files="files" />
+        <MadeOf :page="madeOf" />
       </div>
       <p v-if="problem" class="scope-error text-current-hl m-0" role="alert">{{ problem }}</p>
       <div v-if="def && data" class="card">

@@ -3,6 +3,7 @@ import { usePreferredDark, useStorage } from '@vueuse/core'
 import { computed, watchEffect } from 'vue'
 
 import { me, signOut } from '../api'
+import { apiDescription, repository } from '../source'
 
 // The server says which tables this user may read; the menu follows.
 const pages = [
@@ -38,10 +39,10 @@ watchEffect(() => document.documentElement.classList.toggle('dark', dark.value))
     <RouterLink to="/outbox" class="nav-link" active-class="nav-link-active">
       <span class="i-ph:envelope-simple" /><span>Outbox</span>
     </RouterLink>
-    <a v-if="me" href="/swagger-ui/index.html" target="_blank" class="nav-link">
+    <a v-if="me" :href="apiDescription" target="_blank" class="nav-link">
       <span class="i-ph:plugs-connected" /><span>API description</span>
     </a>
-    <a href="https://github.com/moostjs/atscript-java-demo" target="_blank" class="nav-link">
+    <a :href="repository" target="_blank" class="nav-link">
       <span class="i-ph:github-logo" /><span>Source code</span>
     </a>
     <div class="mt-auto pt-$s border-t-1 flex flex-col gap-[0.2em]">

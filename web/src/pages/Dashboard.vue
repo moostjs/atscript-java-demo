@@ -46,7 +46,7 @@ void load()
     <div class="page-narrow max-w-[860px]">
       <div>
         <h1 class="page-title">Good day, {{ me?.name }}</h1>
-        <MadeOf :files="['orders/OrderLineController.java', 'orders.as', 'accounts/Roles.java']" />
+        <MadeOf page="dashboard" />
       </div>
       <div class="grid sm:grid-cols-3 gap-$m">
         <RouterLink v-for="tile in tiles" :key="tile.label" :to="tile.to" class="card p-$m no-underline text-current">

@@ -23,7 +23,7 @@ clientOf('/api/orders')
       <template v-if="order">
         <div>
           <h1 class="page-title">Order {{ id }}</h1>
-          <MadeOf :files="['orders/OrderController.java', 'orders/OrderLineController.java', 'orders.as']" />
+          <MadeOf page="order" />
         </div>
         <dl class="card grid grid-cols-[auto_1fr] gap-x-$l gap-y-$xs m-0">
           <dt class="text-current/70">Customer</dt>

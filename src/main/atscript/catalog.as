@@ -72,7 +72,7 @@ export interface Product {
     @ui.form.grid.colSpan 'half'
     price: decimal
 
-    // only admins see it: Roles.java
+    // only admins see it: the roles of the server say so
     @meta.label 'We pay'
     @db.amount.currency 'EUR'
     @db.column.precision 10, 2

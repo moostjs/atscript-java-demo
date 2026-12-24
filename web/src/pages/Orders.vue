@@ -9,7 +9,7 @@ import TablePage from '../components/TablePage.vue'
     url="/api/orders"
     newest="createdAt"
     :filters="['status', 'customerName', 'createdAt']"
-    :files="['orders/OrderController.java', 'orders/Orders.java', 'orders.as']"
+    made-of="orders"
   >
     <template v-if="me?.orders" #actions>
       <RouterLink to="/orders/new" class="c8-filled scope-primary h-fingertip-m px-$m rounded-base font-600 inline-flex items-center gap-$xs no-underline">
