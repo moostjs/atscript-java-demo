@@ -6,6 +6,8 @@ The back office of a small tea trader, made with [Atscript for Java](https://jav
 
 The idea: a file such as [`catalog.as`](src/main/atscript/catalog.as) says once what a product is. The Java records, the checks, the database table, the REST endpoints, the table in the browser and its forms all follow from it.
 
+Prefer a page in React? The same application is in [atscript-java-react-demo](https://github.com/moostjs/atscript-java-react-demo).
+
 ## Run it
 
 You need a JDK, 17 or later. Nothing else: no database server, and no Node.
@@ -84,14 +86,7 @@ package.json         the Atscript tools and their versions
 | `./gradlew test` | `./mvnw test` | the tests, in a database of their own |
 | `./gradlew bootJar` | `./mvnw package` | one jar with everything |
 
-Why there is a `package.json` in a Java project, and what the build does with it, is explained in [Node and npm for Java Developers](https://java.atscript.dev/guide/node). The page can also be [in React](#the-page-in-react). To use PostgreSQL, MySQL or MongoDB instead of SQLite, see [Databases](https://java.atscript.dev/tables/databases).
-
-### The page in React
-
-1. Replace `web/src` and `web/uno.config.ts` with those of [atscript-react-demo](https://github.com/moostjs/atscript-react-demo). Only `web/src/source.ts` stays: it names the files of this repository.
-2. In `web/index.html`, write `id="root"` and `main.tsx`.
-3. In `web/vite.config.ts`, use `react()` from `@vitejs/plugin-react` instead of `vue()`.
-4. In `package.json`, put the packages with `react` in their name in place of those with `vue`.
+Why there is a `package.json` in a Java project, and what the build does with it, is explained in [Node and npm for Java Developers](https://java.atscript.dev/guide/node). To use PostgreSQL, MySQL or MongoDB instead of SQLite, see [Databases](https://java.atscript.dev/tables/databases).
 
 ## Before you make a real application of it
 
