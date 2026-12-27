@@ -26,7 +26,7 @@ class MeController {
         subject.id(),
         subject.attributes().get().username(),
         subject.effectiveRoles(),
-        Stream.of("OrderRow", "Product", "Customer", "Category", "Member")
+        Stream.of("OrderRow", "OrderLineRow", "Product", "Customer", "Category", "Member")
             .filter(table -> access.allows(table, "query"))
             .toList(),
         access.allows("NewOrder", "start"),

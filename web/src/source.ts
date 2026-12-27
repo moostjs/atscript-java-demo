@@ -9,7 +9,8 @@ const orders = `${models}/orders.as`
 const roles = `${java}/accounts/Roles.java`
 
 export const files = {
-  dashboard: [`${java}/orders/OrderLineController.java`, orders, roles],
+  dashboard: ['web/src/pages/Dashboard.vue', orders, `${java}/orders/OrderLineController.java`, roles],
+  sales: ['web/src/pages/Sales.vue', orders, `${java}/orders/OrderLineController.java`],
   products: [`${java}/catalog/ProductController.java`, catalog, roles],
   product: [`${java}/catalog/ProductController.java`, catalog],
   categories: [`${java}/catalog/CategoryController.java`, catalog],

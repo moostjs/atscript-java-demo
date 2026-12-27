@@ -39,7 +39,8 @@ The first start takes a minute or two: the build fetches its tools into the proj
 3. Order for more than € 500. The order now waits. Open the **Outbox**, where the emails of this demo are, sign in as `ann`, and follow the link.
 4. As `ann`, open the same product in two tabs and save both. The second one is told that someone was faster.
 5. Filter and sort a table, and save the view under a name.
-6. Change something: give `Product` in [`catalog.as`](src/main/atscript/catalog.as) a field, such as
+6. Open **Sales** as `ann`, as `sam` and as `wim`. The totals are those of all orders, of the north, and packs without amounts. Click on a tile, on a bar and on a group, and export the page to Excel.
+7. Change something: give `Product` in [`catalog.as`](src/main/atscript/catalog.as) a field, such as
 
    ```atscript
    @meta.label 'Best before'
@@ -50,6 +51,8 @@ The first start takes a minute or two: the build fetches its tools into the proj
 
 ![A new order: the server says that there is not enough in stock](docs/new-order.png)
 
+![The sales of a year, in tiles, charts and groups](docs/sales.png)
+
 ## Where to look
 
 Every page of the application names the files it is made of. The whole server is about 20 small classes:
@@ -59,7 +62,8 @@ Every page of the application names the files it is made of. The whole server is
 | a table in the smallest form | [`CategoryController`](src/main/java/com/example/teahouse/catalog/CategoryController.java) |
 | buttons that run Java methods, one with a form | [`ProductController`](src/main/java/com/example/teahouse/catalog/ProductController.java) |
 | who may see and do what | [`Roles`](src/main/java/com/example/teahouse/accounts/Roles.java) |
-| a table over several others, and totals | [`orders.as`](src/main/atscript/orders.as), [`OrderLineController`](src/main/java/com/example/teahouse/orders/OrderLineController.java) |
+| a table over several others | [`orders.as`](src/main/atscript/orders.as), [`OrderLineController`](src/main/java/com/example/teahouse/orders/OrderLineController.java) |
+| tiles, charts, and groups with totals | [`Sales.vue`](web/src/pages/Sales.vue), and `@db.column.dimension` and `.measure` in [`orders.as`](src/main/atscript/orders.as) |
 | your own code with the database, in a transaction | [`Orders`](src/main/java/com/example/teahouse/orders/Orders.java) |
 | forms in several steps, and an approval by email | [`NewOrder`](src/main/java/com/example/teahouse/orders/NewOrder.java), [`new-order.as`](src/main/atscript/new-order.as) |
 | signing in, forgotten passwords, invitations | [`SignIn`](src/main/java/com/example/teahouse/accounts/SignIn.java), [`Accounts`](src/main/java/com/example/teahouse/accounts/Accounts.java) |

@@ -12,12 +12,15 @@ import dev.atscript.db.Database;
 import dev.atscript.db.Rows;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
-import java.time.Duration;
+import java.time.Instant;
+import java.time.Month;
+import java.time.ZoneOffset;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Random;
+import java.util.Set;
 import org.springframework.beans.factory.SmartInitializingSingleton;
 import org.springframework.stereotype.Component;
 
@@ -25,6 +28,10 @@ import org.springframework.stereotype.Component;
 @Component
 class DemoData implements SmartInitializingSingleton {
   static final String PASSWORD = "teahouse demo";
+
+  private static final int ORDERS = 600;
+  private static final int DAYS = 760;
+  private static final Set<Month> WINTER = Set.of(Month.OCTOBER, Month.NOVEMBER, Month.DECEMBER, Month.JANUARY);
 
   private static final Object[][] PRODUCTS = {
     {"Green", "GR", "Sencha", "Japan", "6.50"}, {"Green", "GR", "Gyokuro", "Japan", "18.00"},
@@ -100,26 +107,31 @@ class DemoData implements SmartInitializingSingleton {
     List<Product> all = products.find(Map.of());
     List<Customer> everyone = customers.find(Map.of());
     long now = System.currentTimeMillis();
-    for (int i = 0; i < 60; i++) {
+    List<Map<String, Object>> made = new ArrayList<>();
+    for (int i = 0; i < ORDERS; i++) {
+      // two years in which the shop grows, and sells more tea in winter
+      long createdAt = now - (long) (DAYS * (1 - Math.pow((double) i / ORDERS, 0.8)) * 86_400_000);
+      int most = WINTER.contains(Instant.ofEpochMilli(createdAt).atZone(ZoneOffset.UTC).getMonth()) ? 15 : 10;
       List<Map<String, Object>> lines = new ArrayList<>();
       BigDecimal total = BigDecimal.ZERO;
       for (int n = 1 + random.nextInt(3); n > 0; n--) {
         Product product = all.get(random.nextInt(all.size()));
-        long quantity = 1 + random.nextInt(12);
+        long quantity = 1 + random.nextInt(most);
         BigDecimal amount = product.price().multiply(BigDecimal.valueOf(quantity));
         lines.add(Map.of("productId", product.id(), "quantity", quantity, "price", product.price(), "amount", amount));
         total = total.add(amount);
       }
       Customer customer = everyone.get(random.nextInt(everyone.size()));
-      orders.insert(
+      made.add(
           Map.of(
               "customerId", customer.id(),
-              "status", i < 48 ? (i % 9 == 0 ? "cancelled" : "shipped") : "open",
+              "status", i < ORDERS - 12 ? (i % 9 == 0 ? "cancelled" : "shipped") : "open",
               "total", total,
               "enteredBy", customer.region() == Customer.Region.NORTH ? "sam" : "ann",
-              "createdAt", now - Duration.ofHours(36L * (60 - i)).toMillis(),
+              "createdAt", createdAt,
               "lines", lines));
     }
+    orders.insertMany(made);
   }
 
   private void user(String name, String role, String region) {

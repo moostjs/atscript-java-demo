@@ -7,8 +7,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 /**
- * What is in the orders. The page of an order asks for its lines, the dashboard for totals:
- * {@code /api/order-lines/query?$groupBy=category&$select=category,sum(amount):total}.
+ * What is in the orders. The page of an order asks for its lines, the dashboard and the page "Sales" for totals:
+ * {@code /api/order-lines/query?$groupBy=category&$select=category,sum(amount):total}. Nothing is written for them.
  */
 @RestController
 @RequestMapping("/api/order-lines")
