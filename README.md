@@ -39,7 +39,7 @@ The first start takes a minute or two: the build fetches its tools into the proj
 3. Order for more than € 500. The order now waits. Open the **Outbox**, where the emails of this demo are, sign in as `ann`, and follow the link.
 4. As `ann`, open the same product in two tabs and save both. The second one is told that someone was faster.
 5. Filter and sort a table, and save the view under a name.
-6. Open **Sales** as `ann`, as `sam` and as `wim`. The totals are those of all orders, of the north, and packs without amounts. Click on a tile, on a bar and on a group, and export the page to Excel.
+6. Open **Sales** as `ann`, as `sam` and as `wim`. The totals are those of all orders, of the north, and packs without amounts. Click on a tile, on a bar and on a group, and export the page to Excel. Then choose another field at the title of the second chart, and save the page as a view of your own.
 7. Change something: give `Product` in [`catalog.as`](src/main/atscript/catalog.as) a field, such as
 
    ```atscript

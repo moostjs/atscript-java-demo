@@ -6,7 +6,7 @@ import dev.atscript.spring.AtPresetsController;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-/** Columns, filters and sorting that users save under a name, for themselves or for everyone. */
+/** Columns, filters, sorting and groups that users save under a name, for themselves or for everyone. */
 @RestController
 @RequestMapping("/api/presets")
 class PresetsController extends AtPresetsController<TablePreset> {
